@@ -204,20 +204,12 @@
       justify-content: center;
     }
 
-    .header-left-group {
+    .theme-switch-btn {
       position: absolute;
-      left: 10px;
+      left: 12px;
       top: 50%;
       transform: translateY(-50%);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      z-index: 10;
-    }
-
-    .theme-switch-btn, .narrow-win-btn {
       background: #FFFFFF;
-      color: var(--text-main);
       border: var(--border);
       border-radius: 20px;
       padding: 4px 8px;
@@ -231,15 +223,7 @@
       user-select: none;
       transition: all 0.15s;
     }
-    .theme-switch-btn:active, .narrow-win-btn:active { transform: scale(0.95); }
-    .narrow-win-btn {
-      background: var(--c-yellow);
-      padding: 4px 7px;
-    }
-    body.theme-minimal .narrow-win-btn {
-      background: #F4F4F5;
-      color: #18181B;
-    }
+    .theme-switch-btn:active { transform: translateY(-50%) scale(0.95); }
 
     .app-title {
       font-size: 24px;
@@ -887,17 +871,12 @@
       </button>
     </nav>
 
-    <!-- Header Title with Theme Toggle & Narrow Window Button in Top Left -->
+    <!-- Header Title with Theme Toggle in Top Left -->
     <header class="app-header">
-      <div class="header-left-group">
-        <button class="theme-switch-btn" id="themeSwitchBtn" title="Toggle Theme">
-          <span id="themeBtnIcon">🎨</span>
-          <span id="themeBtnText">COLOR POP</span>
-        </button>
-        <button class="narrow-win-btn" id="narrowWinBtn" title="一鍵彈出窄視窗 (500px)">
-          <span>📱</span>
-        </button>
-      </div>
+      <button class="theme-switch-btn" id="themeSwitchBtn" title="Toggle Theme">
+        <span id="themeBtnIcon">🎨</span>
+        <span id="themeBtnText">COLOR POP</span>
+      </button>
       <h1 class="app-title">WORK BORED 🥱</h1>
     </header>
 
@@ -1222,28 +1201,6 @@
         document.body.classList.remove('theme-minimal');
         themeBtnIcon.textContent = '🎨';
         themeBtnText.textContent = 'COLOR POP';
-      }
-    });
-
-    /* Narrow Window Popup (Scheme 1) */
-    const narrowWinBtn = document.getElementById('narrowWinBtn');
-    narrowWinBtn.addEventListener('click', () => {
-      triggerHaptic();
-      playClickSound();
-      const winWidth = 500;
-      const winHeight = 820;
-      const leftPos = window.screen.width - winWidth - 40;
-      const topPos = 60;
-
-      const narrowWin = window.open(
-        window.location.href,
-        'workBoredNarrowWin',
-        `width=${winWidth},height=${winHeight},left=${leftPos},top=${topPos},menubar=no,toolbar=no,location=no,status=no,resizable=yes`
-      );
-
-      if (narrowWin) {
-        narrowWin.focus();
-        window.close();
       }
     });
 
